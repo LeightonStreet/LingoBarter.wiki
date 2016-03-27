@@ -1,0 +1,1 @@
+This page introduces the database design.
