@@ -138,4 +138,4 @@ The Client-side program may use the following libraries:
 负责人：王琪，徐浩翔
 
 * Recommend to use [Android Studio](http://developer.android.com/sdk/index.html)
-* Use (Lynda)[http://www.lynda.com/nmhpexp4] to learn Android.
+* Use [Lynda](http://www.lynda.com/nmhpexp4) to learn Android.
