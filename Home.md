@@ -100,13 +100,42 @@ The server-side program is written in Python(Flask, MongoDB). Websocket is curre
   * [Introduction to MongoDB](https://docs.mongodb.org/manual/introduction/) (The whole introduction section, including the four sub-sections)
   * [MongoDB CRUD Introduction](https://docs.mongodb.org/manual/core/crud-introduction/) (If you want to know more, read the following three sections)
   * [MongoDB Data Modeling Introduction](https://docs.mongodb.org/manual/core/data-modeling-introduction/) (Only this section is enough)
-  * [Flask-MongoEngine quick-start](http://docs.mongoengine.org/projects/flask-mongoengine/en/latest/)
+  * [Flask-MongoEngine Quickstart](http://docs.mongoengine.org/projects/flask-mongoengine/en/latest/)
+  * [MongoEngine Complete Documentation](https://mongoengine-odm.readthedocs.org/en/latest/index.html)
+* Server related:
+  * [Flask Quickstart](http://flask.pocoo.org/docs/0.10/quickstart/)
+  * [Flask Pluggable Views](http://flask.pocoo.org/docs/0.10/views/)
+  * [Flask Applicaiton Context](http://flask.pocoo.org/docs/0.10/appcontext/)
+  * [Flask Request Context](http://flask.pocoo.org/docs/0.10/reqcontext/)
+  * [Flask Restful Webservice](http://flask-restful.readthedocs.org/en/latest/quickstart.html#resourceful-routing)
+* Websocket related:
+  * [Flask Socketio](https://flask-socketio.readthedocs.org/en/latest/)
+* Other used extensions (You may never need to read these):
+  * [Flask Security](https://pythonhosted.org/Flask-Security/)
+  * [Flask WTForms](http://flask.pocoo.org/docs/0.10/patterns/wtforms/)
+  * [Flask Admin](https://flask-admin.readthedocs.org/en/latest/)
+  * [Flask Flask-Gravatar](https://pythonhosted.org/Flask-Gravatar/)
+  * [Flask Mail](https://pythonhosted.org/Flask-Mail/)
 
 ### web前端
 
 负责人：李赫，罗方冰
 
+The Client-side program may use the following libraries:
+* CSS template framework
+  * [Semantic](http://semantic-ui.com/)
+* JavaScript Utility frameworks:
+  * [jQuery](http://api.jquery.com/)
+  * [AngularJS](https://angularjs.org/)
+* Template Engine: Jinja
+  * [Template Setup in Flask](http://flask.pocoo.org/docs/0.10/templating/)
+  * [Template Designer Documentation](http://jinja.pocoo.org/docs/dev/templates/)
+* Websocket-related:
+  * [socket.io](http://socket.io/docs/) (only need to read client API)
+
 ### 移动端（Android）
 
 负责人：王琪，徐浩翔
 
+* Recommend to use [Android Studio](http://developer.android.com/sdk/index.html)
+* Use (Lynda)[http://www.lynda.com/nmhpexp4] to learn Android.
