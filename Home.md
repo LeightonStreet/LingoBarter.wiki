@@ -46,3 +46,67 @@ Lingobarter是一个语言交换平台。我们提供这样一个平台，让来
 * wsgi.py           for opensift cloud service, used by apache or nginx
 ```
 
+项目模块
+--------
+
+目前，`accounts`模块已经基本建好，`accounts`模块主要负责用户控制，包括全局的访问权限控制，用户注册，用户的登入登出，用户信息管理等等。除此之外我们还有`search`模块，`barter`模块，`moments`模块，以及未来的`study`子系统。
+
+### accounts模块
+
+全权负责用户控制。具体功能如下：
+* 用户登入和登出
+* 用户注册，用户找回密码
+* 用户信息与设置管理
+* oauth第三方登入
+* 全局权限控制（验证用户是否已登录，验证用户是否有权限访问相应的url，触发相应的websocket事件）
+
+### search模块
+
+全权负责用户间的互相发现。具体功能如下：
+* 对口用户推荐（智能推荐，多种权重因子考虑）
+* 定向用户查询（包括多种filter，以及高级查询）
+
+### barter模块
+
+全权负责用户间的沟通。具体功能如下：
+* 语言学习伙伴，以及陌生人的管理（发送添加伙伴请求，添加伙伴，删除伙伴，拉黑任何人，举报任何人，以及conversation的设置）
+* 群组聊天的管理（拉人，删人，以及conversation的设置）
+* 消息列表管理（最近都与谁聊天了）
+* **聊天功能本身**（发送消息，撤回消息。消息包括：表情，文字，语音，图片，等等）
+* 附加组件（翻译，加辅助信息：拼音，音标，平假片假名，改错，收藏：收藏功能可为后续的学习平台提供信息支持）
+
+### moments模块
+
+全权负责用户间的社交。具体功能如下：
+* 发帖
+* 赞
+* 回复
+
+> 关于moments模块，我还没有想法是搞一个开放的moments，还是仅限于学习伙伴间的moments，moments的作用不能像微信那样单一，今后可以用来share一些语言学习心得，语言表达用法，以及自己收藏整理的试卷（需要学习平台的开发）
+
+### study模块
+
+Skip.
+
+项目分工
+-------
+
+### 服务器端
+
+负责人：杨昕，徐浩翔，李赫
+
+The server-side program is written in Python(Flask, MongoDB). Websocket is currently adopted for the implementation of our instant messaging system. The Documents needed to read are:
+* Database related:
+  * [Introduction to MongoDB](https://docs.mongodb.org/manual/introduction/) (The whole introduction section, including the four sub-sections)
+  * [MongoDB CRUD Introduction](https://docs.mongodb.org/manual/core/crud-introduction/) (If you want to know more, read the following three sections)
+  * [MongoDB Data Modeling Introduction](https://docs.mongodb.org/manual/core/data-modeling-introduction/) (Only this section is enough)
+  * [Flask-MongoEngine quick-start](http://docs.mongoengine.org/projects/flask-mongoengine/en/latest/)
+
+### web前端
+
+负责人：李赫，罗方冰
+
+### 移动端（Android）
+
+负责人：王琪，徐浩翔
+
