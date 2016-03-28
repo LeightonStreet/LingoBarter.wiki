@@ -34,12 +34,6 @@ Clone 项目
 git clone https://github.com/LeightonStreet/LingoBarter.git
 ```
 
-创建特性分支
-
-```
-git checkout -b $feature_name
-```
-
 写代码，提交变更
 
 ```
@@ -49,16 +43,12 @@ git commit -am "My feature is ready"
 将你的提交推送到 Github
 
 ```
-git push origin $feature_name
+git push origin master
 ```
 
 在提交页面你可以查看你的变更，例如：
 
 [https://github.com/LeightonStreet/LingoBarter/commits/master](https://github.com/LeightonStreet/LingoBarter/commits/master)
-
-创建一个 pull request
-----------
-你可以fork任意的公开项目，当你修改了你fork的项目，你可以向源项目提交pull request。项目的作者在审阅过代码后可以决定是否将此变更应用到源项目。
 
 
 <a name="ssh_keys"></a>
