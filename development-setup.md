@@ -75,3 +75,11 @@ $ pip install -r requirements/testing.txt
 # to exit the virtual environment
 $ deactivate
 ```
+
+### Setup MongoDB
+
+See [`README.md`](https://github.com/LeightonStreet/LingoBarter/blob/master/README.md#mongo)
+
+### Start Project
+
+See [`README.md`](https://github.com/LeightonStreet/LingoBarter/blob/master/README.md#create-admin-user-sample-data-and-run)
