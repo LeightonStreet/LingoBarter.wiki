@@ -17,7 +17,7 @@ See [this website](https://virtualenv.pypa.io/en/latest/installation.html) for d
 
 ### Setup PyCharm
 
-> Use [JetBrains Student Pack](https://www.jetbrains.com/student/) to use professional developer tools from JetBrains for fee.
+> Use [JetBrains Student Pack](https://www.jetbrains.com/student/) to use professional developer tools from JetBrains for free.
 
 #### Download [PyCharm Professional](https://d1opms6zj7jotq.cloudfront.net/python/pycharm-professional-2016.1.exe)
 #### Install PyCharm
