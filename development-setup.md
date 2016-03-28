@@ -56,4 +56,22 @@ Click the gear icon at right top of the configuration panel. In the dropdown, ch
 
 ![1 j rs mz_o6rrws y 6a4](https://cloud.githubusercontent.com/assets/6743894/14068993/d5473080-f460-11e5-8a0b-e46ad3a0d39e.png)
 
-Click `OK` to finish creating the virtual environment.
+Click `OK` to finish creating the virtual environment. Then Click `OK` to save the configuration changes. After that, you will see a folder named `env` in your project explorer. 
+
+![6gqifn37fd cuap p bqb4](https://cloud.githubusercontent.com/assets/6743894/14069013/53051654-f461-11e5-9d91-bbb05681375b.png)
+
+After creating the virtual environment, we need to install all the required dependencies. Open your terminal, `cd` to the root directory of our project, and enter the following commands:
+```bash
+# This means a comment!
+
+# enter virtual environment
+$ source env/bin/activate
+
+# install all dependencies
+$ pip install -r requirements/requirements.txt
+$ pip install -r requirements/development.txt
+$ pip install -r requirements/testing.txt
+
+# to exit the virtual environment
+$ deactivate
+```
