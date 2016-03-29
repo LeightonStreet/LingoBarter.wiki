@@ -124,6 +124,7 @@ The server-side program is written in Python(Flask, MongoDB). Websocket is curre
   * [Flask Admin](https://flask-admin.readthedocs.org/en/latest/)
   * [Flask Flask-Gravatar](https://pythonhosted.org/Flask-Gravatar/)
   * [Flask Mail](https://pythonhosted.org/Flask-Mail/)
+  * [Celery](http://docs.celeryproject.org/en/latest/index.html)
 
 ### web前端
 
