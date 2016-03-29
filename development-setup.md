@@ -2,7 +2,7 @@ This page introduces the way to setup our development environment. (Exclude Andr
 
 ### Install Git
 
-Download and install Git from [this website](https://git-scm.com/). If you are using a mac, you can install git in a easier manner:
+Download and install Git from [this website](https://git-scm.com/). If you are using a mac, you can install git in an easier manner:
 * Open your terminal, and enter `git`.
 * If `git` has been installed on your mac, you will see the git command usage message. Then we are done here.
 * If `git` has not been installed on your mac, you will see dialog with `install` button, click `install` to install git on your mac.
@@ -17,7 +17,7 @@ See [this website](https://virtualenv.pypa.io/en/latest/installation.html) for d
 
 ### Setup PyCharm
 
-> Use [JetBrains Student Pack](https://www.jetbrains.com/student/) to use professional developer tools from JetBrains for free.
+> see [JetBrains Student Pack](https://www.jetbrains.com/student/) to use professional developer tools from JetBrains for free.
 
 #### Download [PyCharm Professional](https://d1opms6zj7jotq.cloudfront.net/python/pycharm-professional-2016.1.exe)
 #### Install PyCharm
@@ -26,7 +26,7 @@ See [this website](https://virtualenv.pypa.io/en/latest/installation.html) for d
 
 ![63q 1 9 7klun a7 np0cm](https://cloud.githubusercontent.com/assets/6743894/14068748/4605d17e-f45b-11e5-84bc-d37e968a05b3.png)
 
-* After installation, we can now import our project from Github. On Welcome window of PyCharm, click `Check out from Version Control`, then click `Github` from the dropdown. 
+* After installation, we can now import our project from Github. On Welcome window of PyCharm, click `Check out from Version Control`, then click `Git` from the dropdown. 
 
 ![1uzi_r_cf vc mv 48y2 xj](https://cloud.githubusercontent.com/assets/6743894/14068769/b4dcfb68-f45b-11e5-870d-f8782a65a854.png)
 
