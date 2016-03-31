@@ -16,7 +16,7 @@ User Collection
 | password             | string                     |          | 255        |            |          |        |       | user password                                        |
 | active               | boolean                    | true     |            |            |          |        |       | user active or not                                   |
 | confirm_at           | datetime                   |          |            |            |          |        |       | time of user email confirmation                      |
-| roles                | list (reference:Role)      | []       |            |            |          |        |       | roles list of user                                   |
+| roles                | list (reference:[Role](https://github.com/LeightonStreet/LingoBarter/wiki/Database-Design#role-collection))      | []       |            |            |          |        |       | roles list of user                                   |
 | last_login_at        | datetime                   |          |            |            |          |        |       | last login time                                      |
 | current_login_at     | datetime                   |          |            |            |          |        |       | current login time                                   |
 | last_login_ip        | string                     |          | 255        |            |          |        |       | last login ip                                        |
