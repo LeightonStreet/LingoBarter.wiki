@@ -133,7 +133,7 @@ Response Syntax
 }
 ```
 
-#### /users/<user_id>
+#### /users/\<user_id\>
 
 * GET: User view other's profile
 
