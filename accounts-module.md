@@ -225,15 +225,15 @@ Response Syntax
   "bio": "new bio",
   "teach_langs": [
     {
-      "language_id": "CN",
+      "language_id": "Cantonese",
       "level": 4
     },
     {
-      "language_id": "IT",
+      "language_id": "Korean",
       "level": 5
     },
     {
-      "language_id": "CA",
+      "language_id": "Spanish",
       "level": 4
     }
   ],
