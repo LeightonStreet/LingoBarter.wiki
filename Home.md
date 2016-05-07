@@ -9,6 +9,7 @@ Lingobarter是一个语言交换平台。我们提供这样一个平台，让来
 * [development setup](https://github.com/LeightonStreet/LingoBarter/wiki/development-setup)
 * [Database Design](https://github.com/LeightonStreet/LingoBarter/wiki/Database-Design)
 * [`accounts` module](https://github.com/LeightonStreet/LingoBarter/wiki/accounts-module)
+* [`search` module](https://github.com/LeightonStreet/LingoBarter/wiki/search-module)
 * other modules documents
 
 项目目录结构
