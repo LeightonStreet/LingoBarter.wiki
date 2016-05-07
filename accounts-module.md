@@ -191,7 +191,7 @@ Response Syntax
 }
 ```
 
-* PUT: Update user profile
+* **PUT: Update user profile (Pending Yang Xin's update)**
 
 > Request Syntax
 ```json
