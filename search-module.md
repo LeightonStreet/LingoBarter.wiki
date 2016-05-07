@@ -7,7 +7,7 @@ This page introduces `search` module.
 * POST: User search other users
 
 > Request Syntax
-```json
+```javascript
 {
   "age_range": [
     0,
