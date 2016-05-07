@@ -222,33 +222,50 @@ Response Syntax
 > Request Syntax
 ```json
 {
-  "name": "display name",
-  "tagline": "I am happy",
-  "bio": "I am a student, blah",
-  "teach_langs": [{
-    "language_id": "EN",
-    "level": 5
-  },{
-    "language_id": "FR",
-    "level": 5
-  }],
-  "learn_langs": [{
-    "language_id": "CN",
-    "level": 2
-  }],
-  "location": {
-    "type": "Point",
-    "coordinates": [120.0, 90.4]
+  "bio": "new bio",
+  "teach_langs": [
+    {
+      "language_id": "CN",
+      "level": 4
+    },
+    {
+      "language_id": "IT",
+      "level": 5
+    },
+    {
+      "language_id": "CA",
+      "level": 4
+    }
+  ],
+  "settings": {
+    "strict_lang_match": true,
+    "hide_from_search": false,
+    "same_gender": false,
+    "age_range": [
+      2,
+      4
+    ]
   },
-  "birthday": datetime(),
-  "gender": "male",
-  "nationality": "China"
+  "gender": "female",
+  "birthday": 1340942400.0,
+  "nationality": "China",
+  "learn_langs": [
+    {
+      "language_id": "EN",
+      "level": 1
+    },
+    {
+      "language_id": "FR",
+      "level": 2
+    }
+  ]
 }
 ```
 Response Syntax
 ```json
 {
-  "status": 200
+    "message": "Successfully updated user profile", 
+    "status": 200
 }
 ```
 
