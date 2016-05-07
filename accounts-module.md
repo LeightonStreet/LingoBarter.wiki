@@ -2,10 +2,11 @@ This page introduces `accounts` module.
 
 ## RESTFul Webservice
 
-#### /accounts/authorize
+### /accounts/authorize
 
 * POST: User log in
 
+> Request Syntax
 ```json
 {
   "email": "zhangsan@email.com",
@@ -15,32 +16,156 @@ This page introduces `accounts` module.
 Response Syntax
 ```json
 {
-  "status": 200,
-  "response": {
-    "auth_token": "token string",
-    "user_id": "user id",
-    "username": "user name",
-    "name": "display name",
-    "complete": true
-  }
+    "message": "Successfully log in", 
+    "response": {
+        "auth_token": "Cg8i0A.73uQW6OnrckCNZv_qOuU34kngdM", 
+        "complete": false, 
+        "name": null, 
+        "user_id": "572d909f1d41c80c5bec35f5", 
+        "username": "doomdagger"
+    }, 
+    "status": 200
+}
+{
+    "message": {
+        "email": "Please confirm your email address"
+    }, 
+    "status": 403
+}
+{
+    "message": {
+        "password": "Invalid password"
+    }, 
+    "status": 406
+}
+{
+    "message": {
+        "email": "User does not exist"
+    }, 
+    "status": 404
 }
 ```
 
-#### /accounts/unauthorize
+### /accounts/unauthorize
 
 * GET: User log out
 
-Response Syntax
+>Response Syntax
 ```json
 {
-  "status": 200
+    "message": "Successfully log out", 
+    "status": 200
 }
 ```
 
-#### /users
+### /accounts/password
+
+* PUT: User update password
+
+> Request Syntax
+```json
+{
+  "cur_password": "123456",
+  "new_password": "432155"
+}
+```
+Response Syntax
+```json
+{
+    "message": "Successfully change password", 
+    "status": 200
+}
+{
+    "message": {
+        "cur_password": "Invalid password"
+    }, 
+    "status": 406
+}
+```
+
+### /accounts/password/reset
+
+* POST: User request password reset instruction
+
+> Request Syntax
+```json
+{
+  "email": "jet.in.brain@gmail.com"
+}
+```
+Response Syntax
+```json
+{
+    "message": "Successfully send password reset instruction", 
+    "status": 200
+}
+{
+    "message": {
+        "email": "User does not exist"
+    }, 
+    "status": 404
+}
+```
+
+### /accounts/username
+
+* PUT: User update username
+
+> Request Syntax
+```json
+{
+  "username": "user name"
+}
+```
+Response Syntax
+```json
+{
+    "message": "Successfully change username", 
+    "status": 200
+}
+{
+    "message": {
+        "username": "Unchanged username"
+    }, 
+    "status": 304
+}
+{
+    "message": {
+        "username": "Username has been taken"
+    }, 
+    "status": 409
+}
+```
+
+### /accounts/confirm
+
+* POST: User request confirmation instruction
+
+> Request Syntax
+```json
+{
+  "email": "jet.in.brain@gmail.com"
+}
+```
+Response Syntax
+```json
+{
+    "message": "Successfully send confirmation instruction", 
+    "status": 200
+}
+{
+    "message": {
+        "email": "User does not exist"
+    }, 
+    "status": 404
+}
+```
+
+### /users
 
 * POST: User sign up
 
+> Request Syntax
 ```json
 {
   "username": "user name",
@@ -51,15 +176,24 @@ Response Syntax
 Response Syntax
 ```json
 {
-  "status": 200,
-  "response": {
-    "email": "zhangsan@email.com"
-  }
+    "message": "User has been created. You need to confirm the email to log in", 
+    "response": {
+        "email": "jet.in.brain@gmail.com"
+    }, 
+    "status": 200
+}
+{
+    "message": {
+        "email": "Email address has been taken", 
+        "username": "Username has been taken"
+    }, 
+    "status": 409
 }
 ```
 
 * PUT: Update user profile
 
+> Request Syntax
 ```json
 {
   "name": "display name",
@@ -94,75 +228,107 @@ Response Syntax
 
 * GET: User view own profile
 
-Response Syntax
+>Response Syntax
 ```json
 {
-  "status": 200,
-  "response": {
-    "name": "display name",
-    "tagline": "I am happy",
-    "bio": "I am a student, blah",
-    "teach_langs": [{
-      "language_id": "EN",
-      "level": 5
-    },{
-      "language_id": "FR",
-      "level": 5
-    }],
-    "learn_langs": [{
-      "language_id": "CN",
-      "level": 2
-    }],
-    "location": {
-      "type": "Point",
-      "coordinates": [120.0, 90.4]
-    },
-    "birthday": datetime(),
-    "gender": "male",
-    "nationality": "China"
-  }
+    "message": "Successfully get user own profile", 
+    "response": {
+        "response": {
+            "avatar_url": null, 
+            "bio": null, 
+            "birthday": null, 
+            "email": "jet.in.brain@gmail.com", 
+            "gender": "unknown", 
+            "learn_langs": [], 
+            "learn_points": {
+                "corrections": 0, 
+                "favorites": 0, 
+                "pronunciations": 0, 
+                "transcriptions": 0, 
+                "translations": 0, 
+                "transliterations": 0
+            }, 
+            "location": null, 
+            "name": "doomdagger", 
+            "nationality": null, 
+            "settings": {
+                "age_range": [
+                    14, 
+                    90
+                ], 
+                "hide_from_nearby": false, 
+                "hide_from_search": false, 
+                "hide_info_fields": ["location", "nationality", "birthday", "current_login_at", "gender"], 
+                "partner_confirmation": true,
+                "same_gender": false, 
+                "strict_lang_match": false
+            }, 
+            "tagline": null, 
+            "teach_langs": [], 
+            "username": "doomdagger"
+        }
+    }, 
+    "status": 200
 }
 ```
 
 * DELETE: User delete account
 
-Response Syntax
+>Response Syntax
 ```json
 {
-  "status": 200
+    "message": "Successfully delete account", 
+    "status": 200
 }
 ```
 
-#### /users/\<user_id\>
+### /users/\<username\>
 
 * GET: User view other's profile
 
+> Response Syntax
+```json
+{
+    "message": "View doomdagger's profile", 
+    "response": {
+        "avatar_url": null, 
+        "bio": null, 
+        "birthday": null, 
+        "current_login_at": 1462619088.0, 
+        "gender": "unknown", 
+        "learn_langs": [], 
+        "location": null, 
+        "name": "doomdagger", 
+        "nationality": null, 
+        "tagline": null, 
+        "teach_langs": [], 
+        "username": "doomdagger"
+    }, 
+    "status": 200
+}
+{
+    "message": {
+        "username": "haha does not exist"
+    }, 
+    "status": 404
+}
+```
+
+### /users/upload
+
+* PUT: User upload own avatar
+
+> Request Syntax
+```python
+# This is not json. Uploading a file is special
+{
+    "image": ('imgres.jpg', open('/home/lihe/Desktop/imgres.jpg', 'rb'), 'image/jpg', {'Expires': '0'})
+}
+```
 Response Syntax
 ```json
 {
-  "status": 200,
-  "response": {
-    "name": "display name",
-    "tagline": "I am happy",
-    "bio": "I am a student, blah",
-    "teach_langs": [{
-      "language_id": "EN",
-      "level": 5
-    },{
-      "language_id": "FR",
-      "level": 5
-    }],
-    "learn_langs": [{
-      "language_id": "CN",
-      "level": 2
-    }],
-    "location": {
-      "type": "Point",
-      "coordinates": [120.0, 90.4]
-    },
-    "birthday": datetime(),
-    "gender": "male",
-    "nationality": "China"
-  }
+    "message": "File is saved successfully", 
+    "status": 200
 }
 ```
