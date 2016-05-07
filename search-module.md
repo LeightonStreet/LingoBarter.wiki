@@ -16,10 +16,10 @@ This page introduces `search` module.
   "page_id": 0, 
   "teach_langs": [
     {
-      "language_id": "FR"
+      "language_id": "French"
     },
     {
-      "language_id": "IT",
+      "language_id": "Italian",
       "level": 5
     }
   ],
@@ -30,14 +30,14 @@ This page introduces `search` module.
   ],
   "learn_langs": [
     {
-      "language_id": "EN",
+      "language_id": "English",
       "level": [ 
         1,
         3
       ]
     },
     {
-      "language_id": "DE"
+      "language_id": "German"
     }
   ],
   "has_bio": true
