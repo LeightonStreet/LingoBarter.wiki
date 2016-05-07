@@ -251,11 +251,11 @@ Response Syntax
   "nationality": "China",
   "learn_langs": [
     {
-      "language_id": "EN",
+      "language_id": "English",
       "level": 1
     },
     {
-      "language_id": "FR",
+      "language_id": "French",
       "level": 2
     }
   ]
