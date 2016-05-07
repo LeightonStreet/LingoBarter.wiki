@@ -13,17 +13,17 @@ This page introduces `search` module.
     0,
     20
   ],
-  "page_id": 0,
+  "page_id": 0, // default: 0
   "teach_langs": [
     {
       "language_id": "FR"
     },
     {
       "language_id": "IT",
-      "level": 5
+      "level": 5 // can be ignored
     }
   ],
-  "page_size": 30,
+  "page_size": 30, // default: 20
   "nationality": [
     "China",
     "USA"
@@ -31,7 +31,7 @@ This page introduces `search` module.
   "learn_langs": [
     {
       "language_id": "EN",
-      "level": [
+      "level": [ // default: [0, 5], can be ignored
         1,
         3
       ]
