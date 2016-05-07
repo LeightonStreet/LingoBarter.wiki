@@ -2,6 +2,32 @@ This page introduces `accounts` module.
 
 ## RESTFul Webservice
 
+### Basic Logic
+
+Some endpoints need user to be log-in in order to have access. Below is client-side sample code I write with python module `requests`. Hope it can be helpful. 
+
+```python
+import requests
+import json
+
+url_base = "http://localhost:8080/api/v1"
+
+headers = {'content-type': 'application/json'}
+payload = {
+    'email': "jet.in.brain@gmail.com",
+    'password': "911119"
+}
+res = requests.post(url_base + "/accounts/authorize", data=json.dumps(payload), headers=headers)
+if res['status'] == 200:
+    auth = res['response']['auth_token']
+    headers = {}
+    if auth:
+        headers['Authentication-Token'] = auth
+    files = {'image': ('imgres.jpg', open('/home/lihe/Desktop/6743894.jpg', 'rb'), 'image/jpg', {'Expires': '0'})}
+    r = requests.put(url_base + '/users/upload', files=files, headers=headers)
+    print r.text
+```
+
 ### /accounts/authorize
 
 * POST: User log in
@@ -48,7 +74,7 @@ Response Syntax
 
 ### /accounts/unauthorize
 
-* GET: User log out
+* GET: User log out (***Need `Authentication-Token` in headers***)
 
 >Response Syntax
 ```json
@@ -60,7 +86,7 @@ Response Syntax
 
 ### /accounts/password
 
-* PUT: User update password
+* PUT: User update password (***Need `Authentication-Token` in headers***)
 
 > Request Syntax
 ```json
@@ -109,7 +135,7 @@ Response Syntax
 
 ### /accounts/username
 
-* PUT: User update username
+* PUT: User update username (***Need `Authentication-Token` in headers***)
 
 > Request Syntax
 ```json
@@ -191,7 +217,7 @@ Response Syntax
 }
 ```
 
-* **PUT: Update user profile (Pending Yang Xin's update)**
+* PUT: Update user profile (***Need `Authentication-Token` in headers***)
 
 > Request Syntax
 ```json
@@ -226,7 +252,7 @@ Response Syntax
 }
 ```
 
-* GET: User view own profile
+* GET: User view own profile (***Need `Authentication-Token` in headers***)
 
 >Response Syntax
 ```json
@@ -272,7 +298,7 @@ Response Syntax
 }
 ```
 
-* DELETE: User delete account
+* DELETE: User delete account (***Need `Authentication-Token` in headers***)
 
 >Response Syntax
 ```json
@@ -284,7 +310,7 @@ Response Syntax
 
 ### /users/\<username\>
 
-* GET: User view other's profile
+* GET: User view other's profile (***Need `Authentication-Token` in headers***)
 
 > Response Syntax
 ```json
@@ -316,7 +342,7 @@ Response Syntax
 
 ### /users/upload
 
-* PUT: User upload own avatar
+* PUT: User upload own avatar (***Need `Authentication-Token` in headers***)
 
 > Request Syntax
 ```python
