@@ -1,0 +1,1 @@
+This page introduces `search` module.
