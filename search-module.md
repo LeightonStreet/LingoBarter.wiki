@@ -44,7 +44,7 @@ This page introduces `search` module.
 }
 ```
 Response Syntax
-```json
+```javascript
 {
     "message": "Successfully search users.", 
     "response": {
