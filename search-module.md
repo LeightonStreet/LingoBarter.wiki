@@ -20,7 +20,7 @@ This page introduces `search` module.
     },
     {
       "language_id": "IT",
-      "level": 5 # test
+      "level": 5
     }
   ],
   "page_size": 30, 
