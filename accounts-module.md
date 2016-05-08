@@ -277,6 +277,7 @@ Response Syntax
     "message": "Successfully get user own profile", 
     "response": {
         "response": {
+            "id": "572e6d091d41c858e69c86fd",
             "avatar_url": null, 
             "bio": null, 
             "birthday": null, 
@@ -334,6 +335,7 @@ Response Syntax
 {
     "message": "View doomdagger's profile", 
     "response": {
+        "id": "572e6d091d41c858e69c86fd",
         "avatar_url": null, 
         "bio": null, 
         "birthday": null, 
