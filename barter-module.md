@@ -123,3 +123,46 @@ public class App2 {
 }
 ```
 
+###  `add partner`
+
+* Request Syntax
+
+```json
+{
+  "from_id": "572e68ad1d41c8588f50ddb3"
+}
+```
+
+* Response Syntax for callback event: `ret:request new partner`
+
+```json
+{
+  "message": "add successfully",
+  "status": 200
+}
+
+{
+  "message": "please tell me whom you want to add",
+  "status": 400
+}
+
+{
+  "message": "user with id:572e68ad1d41c8588f50ddb3 does not exist!",
+  "status": 404
+}
+
+{
+  "message": "partner request(from:572e68ad1d41c8588f50ddb3, to:572e68ad1d41c8588f50ddb4) does not exist",
+  "status": 404
+}
+```
+
+* Response Syntax for emitted event: partner add
+
+```json
+{
+  "to_id": "572e68ad1d41c8588f50ddb4"
+}
+```
+
+
