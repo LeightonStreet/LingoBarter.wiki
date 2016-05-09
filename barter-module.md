@@ -478,5 +478,61 @@ public class App {
         socket.connect();
     }
 }
+```
 
+###  `browse messages`
+
+* Request Syntax
+
+```json
+{
+  "page_size": "20",
+  "page_id": "0",
+  "to_chat": "573040e51d41c8e500993d87"
+}
+```
+
+* Response Syntax for callback event: `ret:browse messages`
+
+```json
+[
+  {
+    "timestamp": 1.462781625E9,
+    "from_id": "572e68ad1d41c8588f50ddb3",
+    "voice_file_path": null,
+    "type": "image",
+    "to_chat": "573040e51d41c8e500993d87",
+    "text_content": null,
+    "image_file_path": "user1/4087fca6b41f4b3a8da1d259fe23da51.png"
+  },
+  {
+    "timestamp": 1.462781265E9,
+    "from_id": "572e68ad1d41c8588f50ddb3",
+    "voice_file_path": null,
+    "type": "text",
+    "to_chat": "573040e51d41c8e500993d87",
+    "text_content": "haha, I am soooo happy!!!",
+    "image_file_path": null
+  }
+]
+
+{
+  "message": "please tell me which chat you want to browse",
+  "status": 400
+}
+
+{
+  "message": "please tell me page id",
+  "status": 400
+}
+
+{
+  "message": "please tell me page size",
+  "status": 400
+}
+
+{
+  "message": "chat with id:573040e51d41c8e500993d87 does not exist!",
+  "status": 400
+}
 ```
