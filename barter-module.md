@@ -495,30 +495,33 @@ public class App {
 * Response Syntax for callback event: `ret:browse messages`
 
 ```json
-[
-  {
-    "timestamp": 1.462783491E9,
-    "from_id": "572e68ad1d41c8588f50ddb3",
-    "payload": "haha, I am soooo happy!!!",
-    "type": "text",
-    "to_chat": "573040e51d41c8e500993d87"
-  },
-  {
-    "timestamp": 1.462781625E9,
-    "from_id": "572e68ad1d41c8588f50ddb3",
-    "payload": "/mediafiles/user1/4087fca6b41f4b3a8da1d259fe23da51.png",
-    "type": "image",
-    "to_chat": "573040e51d41c8e500993d87"
-  },
-  {
-    "timestamp": 1.462781265E9,
-    "from_id": "572e68ad1d41c8588f50ddb3",
-    "payload": "haha, I am soooo happy!!!",
-    "type": "text",
-    "to_chat": "573040e51d41c8e500993d87"
-  }
-]
-
+{
+  "response": [
+    {
+      "timestamp": 1.462783491E9,
+      "from_id": "572e68ad1d41c8588f50ddb3",
+      "payload": "haha, I am soooo happy!!!",
+      "type": "text",
+      "to_chat": "573040e51d41c8e500993d87"
+    },
+    {
+      "timestamp": 1.462781625E9,
+      "from_id": "572e68ad1d41c8588f50ddb3",
+      "payload": "/mediafiles/user1/4087fca6b41f4b3a8da1d259fe23da51.png",
+      "type": "image",
+      "to_chat": "573040e51d41c8e500993d87"
+    },
+    {
+      "timestamp": 1.462781265E9,
+      "from_id": "572e68ad1d41c8588f50ddb3",
+      "payload": "haha, I am soooo happy!!!",
+      "type": "text",
+      "to_chat": "573040e51d41c8e500993d87"
+    }
+  ],
+  "message": "Success!",
+  "status": 200
+}
 
 {
   "message": "please tell me which chat you want to browse",
@@ -547,14 +550,25 @@ public class App {
 
 ```json
 {
-  "573040e51d41c8e500993d87": [
-    {
-      "timestamp": 1.462783491E9,
-      "from_id": "572e68ad1d41c8588f50ddb3",
-      "payload": "haha, I am soooo happy!!!",
-      "type": "text",
-      "to_chat": "573040e51d41c8e500993d87"
-    }
-  ]
+  "response": {
+    "573040e51d41c8e500993d87": [
+      {
+        "timestamp": 1.462785122E9,
+        "from_id": "572e68ad1d41c8588f50ddb3",
+        "payload": "!!!!!!!!!!!!!!!What!!!!!!!",
+        "type": "text",
+        "to_chat": "573040e51d41c8e500993d87"
+      },
+      {
+        "timestamp": 1.462785122E9,
+        "from_id": "572e68ad1d41c8588f50ddb3",
+        "payload": "/mediafiles/user1/45a3352192ed4d69a1dee6d92f021c2f.png",
+        "type": "image",
+        "to_chat": "573040e51d41c8e500993d87"
+      }
+    ]
+  },
+  "message": "Success!",
+  "status": 200
 }
 ```
