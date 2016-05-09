@@ -1,7 +1,5 @@
 This page introduces the database design.
 
-This page introduces the database design.
-
 Role Collection
 ---------------
 | name        | type   | default | max length | min length | required | unique | regex | description             |
@@ -14,9 +12,10 @@ User Collection
 | name                 | type                          | default               | max length | min length | required | unique | regex | description                                          |
 |----------------------|-------------------------------|-----------------------|------------|------------|----------|--------|-------|------------------------------------------------------|
 | name                 | string                        |                       | 255        |            |          |        |       | display name of user                                 |
-| email                | email                         |                       | 255        |            |          | true   |       | user email                                           |
+| email                | email                         |                       | 255        |            | true     | true   |       | user email                                           |
 | password             | string                        |                       | 255        |            |          |        |       | user password                                        |
 | active               | boolean                       | true                  |            |            |          |        |       | user active or not                                   |
+| complete             | boolean                       | false                 |            |            |          |        |       | user's profile complete or not                       |
 | confirm_at           | datetime                      |                       |            |            |          |        |       | time of user email confirmation                      |
 | roles                | list (reference:Role)         | []                    |            |            |          |        |       | roles list of user                                   |
 | last_login_at        | datetime                      |                       |            |            |          |        |       | last login time                                      |
@@ -30,7 +29,7 @@ User Collection
 | tagline              | string                        |                       | 255        |            |          |        |       | user short tagline                                   |
 | bio                  | string                        |                       |            |            |          |        |       | user long self-introduction                          |
 | links                | list (embedded: UserLink)     |                       |            |            |          |        |       | user social networking external links                |
-| use_avatar_from      | string                        | gravatar              |            |            |          |        |       | choices between (gravatar, url, upload and facebook) |
+| use_avatar_from      | string                        | upload                |            |            |          |        |       | choices between (gravatar, url, upload and facebook) |
 | gravatar_email       | email                         |                       | 255        |            |          |        |       | for choice gravatar                                  |
 | avatar_file_path     | string                        |                       |            |            |          |        |       | for choice upload                                    |
 | avatar_url           | string                        |                       | 255        |            |          |        |       | for choice url                                       |
@@ -38,18 +37,19 @@ User Collection
 | learn_langs          | list (embedded: LanguageItem) | []                    |            |            |          |        |       | languages user learns                                |
 | location             | embedded: Location            |                       |            |            |          |        |       | location type & location coordinate                  |
 | place                | reference: Place              |                       |            |            |          |        |       | place document                                       |
-| birthdate            | datetime                      |                       |            |            | true     |        |       | use birthdate to generate virtual property age       |
+| birthday             | datetime                      |                       |            |            | true     |        |       | use birthdate to generate virtual property age       |
 | gender               | string                        | unknown               |            |            | true     |        |       | choices between (male, female, unknown)              |
 | settings             | embedded: UserSetting         | pre-configured object |            |            |          |        |       | user settings                                        |
 | learn_points         | embedded: LearnPoint          | pre-configured object |            |            |          |        |       | user learn record                                    |
 | nationality          | string                        |                       |            |            | true     |        |       | country name                                         |
+| partners             | list (objectid)               | []                    |            |            |          |        |       | list of added partners                               |
 
 Language Item
 -------------
 | name        | type     | default | max length | min length | required | unique | regex | description                      |
 |-------------|----------|---------|------------|------------|----------|--------|-------|----------------------------------|
-| language_id | objectId |         | 10         |            |          |        |       | abbrev name for display(e.g. EN) |
-| level       | int      | 0       |            |            |          |        |       | language level                   |
+| language_id | string   |         | 10         |            | true     |        |       | full name for display(e.g. English) |
+| level       | int      | 0       |            |            | true     |        |       | language level                   |
 
 Location
 --------
@@ -64,7 +64,7 @@ Place
 |--------------|---------------------|---------|------------|------------|----------|--------|-------|-----------------------------|
 | country_code | string              |         | 5          |            | true     |        |       | country abbrev              |
 | country      | string              |         | 50         |            | true     |        |       | country name                |
-| place_type   | string              |         | 20         |            |          |        |       | choices between (city, ...) |
+| place_type   | string              | city    | 20         |            |          |        |       | choices between (city, region) |
 | location     | embedded: Location  |         |            |            |          |        |       | location embedded object    |
 | full_name    | string              |         | 100        |            |          |        |       | place name, country name    |
 | name         | string              |         | 50         |            |          |        |       | place name                  |
@@ -108,4 +108,34 @@ Language
 |--------|--------|---------|------------|------------|----------|--------|-------|---------------------------------|
 | name   | string |         | 50         |            | true     | true   |       | name of the language in latino  |
 | u_name | string |         | 100        |            |          |        |       | native name of the language     |
-| _id    | string |         | 10         |            | true     |        |       | abbrev name for display(e.g. EN)|
+| abbrev | string |         | 10         |            | true     |        |       | abbrev name for display(e.g. EN)|
+
+Chat
+----
+| name    | type            | default         | max length | min length | required | unique | regex | description                                                                                                                |
+|---------|-----------------|-----------------|------------|------------|----------|--------|-------|----------------------------------------------------------------------------------------------------------------------------|
+| name    | string          | see description | 50         |            | true     |        |       | the name of chat will be ignored if it is a p2p chat and will be several users' username by default if it is a group chat  |
+| members | list (objectId) | []              |            |            |          |        |       | list of members' ids                                                                                                       |
+| last_updated | datetime | now              |            |            |          |        |       | last time the chat updated (created or some members talked)                                                                                                       |
+
+Message
+-------
+| name            | type     | default | max length | min length | required | unique | regex | description                         |
+|-----------------|----------|---------|------------|------------|----------|--------|-------|-------------------------------------|
+| from_id         | objectid |         |            |            | true     |        |       | message sender id                   |
+| to_chat         | objectid |         |            |            | true     |        |       | chat id                             |
+| type            | string   | text    |            |            | true     |        |       | choose between (text, voice, image) |
+| voice_file_path | string   |         |            |            |          |        |       |                                     |
+| text_content    | string   |         |            |            |          |        |       |                                     |
+| image_file_path | string   |         |            |            |          |        |       |                                     |
+| undelivered     | list (objectid)  | list of objectid of all members in chat(to_chat)   |            |            |        |        |       | list of members in chat(to_chat) who have not received this message    |
+| timestamp       | datetime | now     |            |            |          |        |       |                                     |
+
+Partner Request
+---------------
+| name      | type     | default | max length | min length | required | unique | regex | description                                         |
+|-----------|----------|---------|------------|------------|----------|--------|-------|-----------------------------------------------------|
+| from_id   | objectid |         |            |            | true     |        |       |                                                     |
+| to_id     | objectid |         |            |            | true     |        |       |                                                     |
+| timestamp | datetime | now     |            |            |          |        |       |                                                     |
+| status    | string   | pending |            |            |          |        |       | choose between (pending, added, rejected, outdated) |
