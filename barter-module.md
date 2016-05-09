@@ -497,24 +497,28 @@ public class App {
 ```json
 [
   {
+    "timestamp": 1.462783491E9,
+    "from_id": "572e68ad1d41c8588f50ddb3",
+    "payload": "haha, I am soooo happy!!!",
+    "type": "text",
+    "to_chat": "573040e51d41c8e500993d87"
+  },
+  {
     "timestamp": 1.462781625E9,
     "from_id": "572e68ad1d41c8588f50ddb3",
-    "voice_file_path": null,
+    "payload": "/mediafiles/user1/4087fca6b41f4b3a8da1d259fe23da51.png",
     "type": "image",
-    "to_chat": "573040e51d41c8e500993d87",
-    "text_content": null,
-    "image_file_path": "user1/4087fca6b41f4b3a8da1d259fe23da51.png"
+    "to_chat": "573040e51d41c8e500993d87"
   },
   {
     "timestamp": 1.462781265E9,
     "from_id": "572e68ad1d41c8588f50ddb3",
-    "voice_file_path": null,
+    "payload": "haha, I am soooo happy!!!",
     "type": "text",
-    "to_chat": "573040e51d41c8e500993d87",
-    "text_content": "haha, I am soooo happy!!!",
-    "image_file_path": null
+    "to_chat": "573040e51d41c8e500993d87"
   }
 ]
+
 
 {
   "message": "please tell me which chat you want to browse",
@@ -534,5 +538,23 @@ public class App {
 {
   "message": "chat with id:573040e51d41c8e500993d87 does not exist!",
   "status": 400
+}
+```
+
+###  `fetch undelivered messages`
+
+* Response Syntax for callback event: `ret:fetch undelivered messages`
+
+```json
+{
+  "573040e51d41c8e500993d87": [
+    {
+      "timestamp": 1.462783491E9,
+      "from_id": "572e68ad1d41c8588f50ddb3",
+      "payload": "haha, I am soooo happy!!!",
+      "type": "text",
+      "to_chat": "573040e51d41c8e500993d87"
+    }
+  ]
 }
 ```
