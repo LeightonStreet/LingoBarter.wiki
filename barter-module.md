@@ -7,8 +7,6 @@ This page introduces `barter` module.
 All endpoints need user to be log-in in order to have access. Below is client-side sample code written with [socket.io-client-java](https://github.com/socketio/socket.io-client-java).
 
 ```java
-package com.lingobarter;
-
 import io.socket.client.IO;
 import io.socket.client.Socket;
 import io.socket.emitter.Emitter;
@@ -408,4 +406,77 @@ public class App2 {
   "type": "image",
   "to_chat": "573040e51d41c8e500993d87"
 }
+```
+
+For the importance of `send message` event, I decide to add some sample client-side code for your reference.
+
+```java
+import io.socket.client.IO;
+import io.socket.client.Socket;
+import io.socket.emitter.Emitter;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.io.*;
+
+public class App {
+    public static void main(String[] args) throws Exception {
+        String authToken = "ChFlVQ.DXwpaQ8nE-_tZvn_sjfsAz6WAeg";
+        IO.Options opts = new IO.Options();
+        opts.forceNew = false;
+        opts.reconnection = false;
+        opts.query = "auth_token=" + authToken;
+        final Socket socket = IO.socket("http://localhost:8080", opts);
+        socket.on(Socket.EVENT_CONNECT, new Emitter.Listener() {
+            public void call(Object... args) {
+                System.out.println("connected!");
+                JSONObject object = new JSONObject();
+                try {
+                    object.put("to_chat", "573040e51d41c8e500993d87");
+                    object.put("type", "image");
+                    FileInputStream fileInputStream = new FileInputStream("/home/lihe/Desktop/6743894.jpg");
+                    ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+                    DataOutputStream dataOutputStream = new DataOutputStream(byteArrayOutputStream);
+                    byte[] data = new byte[4096];
+                    int count = fileInputStream.read(data);
+                    while (count != -1) {
+                        dataOutputStream.write(data, 0, count);
+                        count = fileInputStream.read(data);
+                    }
+                    byte[] ret = byteArrayOutputStream.toByteArray();
+                    object.put("payload", ret);
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                } catch (FileNotFoundException e) {
+                    e.printStackTrace();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+                System.out.println(object);
+                socket.emit("send message", object);
+            }
+        }).on("ret:request new partner", new Emitter.Listener() {
+            public void call(Object... args) {
+                JSONObject obj = (JSONObject) args[0];
+                System.out.println(obj);
+            }
+        }).on("ret:send message", new Emitter.Listener() {
+            public void call(Object... args) {
+                JSONObject obj = (JSONObject) args[0];
+                System.out.println(obj);
+            }
+        }).on("message send", new Emitter.Listener() {
+            public void call(Object... args) {
+                JSONObject obj = (JSONObject) args[0];
+                System.out.println(obj);
+            }
+        }).on(Socket.EVENT_DISCONNECT, new Emitter.Listener() {
+            public void call(Object... args) {
+                System.out.println("You disconnect me");
+            }
+        });
+        socket.connect();
+    }
+}
+
 ```
