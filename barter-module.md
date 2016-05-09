@@ -560,9 +560,10 @@ public class App {
 
 * Response Syntax for callback event: `ret:fetch undelivered messages`
 
-```json
+```javascript
 {
   "response": {
+    # This is chat id, the content in response key is a map with key as chat id, value as message list ordered by timestamp
     "573040e51d41c8e500993d87": [
       {
         "timestamp": 1.462785122E9,
