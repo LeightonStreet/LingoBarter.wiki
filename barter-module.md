@@ -210,11 +210,61 @@ public class App2 {
 * Response Syntax for callback event: `ret:browse requests`
 
 ```json
-[
-  {
-    "timestamp": 1.46277295E9,
-    "status": "added",
-    "from_user": {
+{
+  "response": [
+    {
+      "timestamp": 1.46277295E9,
+      "status": "added",
+      "from_user": {
+        "birthday": 1.3409424E9,
+        "avatar_url": "/mediafiles/default-avatar.png",
+        "location": {
+          "type": "Point",
+          "coordinates": [
+            121.6,
+            30.5
+          ]
+        },
+        "current_login_at": 1.462766613E9,
+        "id": "572e68ad1d41c8588f50ddb3",
+        "username": "user1",
+        "nationality": "USA",
+        "bio": "I do teach and learn",
+        "name": "user1",
+        "teach_langs": [
+          {
+            "language_id": "English",
+            "level": 0
+          }
+        ],
+        "gender": "male",
+        "learn_langs": [
+          {
+            "language_id": "Chinese Simplified",
+            "level": 2
+          },
+          {
+            "language_id": "Cantonese",
+            "level": 3
+          }
+        ],
+        "tagline": "You know what????!!!!"
+      }
+    }
+  ],
+  "message": "Success!",
+  "status": 200
+}
+```
+
+###  `browse partners`
+
+* Response Syntax for callback event: `ret:browse partners`
+
+```json
+{
+  "response": [
+    {
       "birthday": 1.3409424E9,
       "avatar_url": "/mediafiles/default-avatar.png",
       "location": {
@@ -249,52 +299,10 @@ public class App2 {
       ],
       "tagline": "You know what????!!!!"
     }
-  }
-]
-```
-
-###  `browse partners`
-
-* Response Syntax for callback event: `ret:browse partners`
-
-```json
-[
-  {
-    "birthday": 1.3409424E9,
-    "avatar_url": "/mediafiles/default-avatar.png",
-    "location": {
-      "type": "Point",
-      "coordinates": [
-        121.6,
-        30.5
-      ]
-    },
-    "current_login_at": 1.462766613E9,
-    "id": "572e68ad1d41c8588f50ddb3",
-    "username": "user1",
-    "nationality": "USA",
-    "bio": "I do teach and learn",
-    "name": "user1",
-    "teach_langs": [
-      {
-        "language_id": "English",
-        "level": 0
-      }
-    ],
-    "gender": "male",
-    "learn_langs": [
-      {
-        "language_id": "Chinese Simplified",
-        "level": 2
-      },
-      {
-        "language_id": "Cantonese",
-        "level": 3
-      }
-    ],
-    "tagline": "You know what????!!!!"
-  }
-]
+  ],
+  "message": "Success!",
+  "status": 200
+}
 ```
 
 ###  `browse chats`
@@ -302,26 +310,30 @@ public class App2 {
 * Response Syntax for callback event: `ret:browse chats`
 
 ```json
-[
-  {
-    "id": "573040e51d41c8e500993d87",
-    "name": "user1, user2",
-    "members": [
-      {
-        "id": "572e68ad1d41c8588f50ddb3",
-        "avatar_url": "/mediafiles/default-avatar.png",
-        "username": "user1",
-        "name": "user1"
-      },
-      {
-        "id": "572e68ad1d41c8588f50ddb4",
-        "avatar_url": "/mediafiles/default-avatar.png",
-        "username": "user2",
-        "name": "user2"
-      }
-    ]
-  }
-]
+{
+  "response": [
+    {
+      "id": "573040e51d41c8e500993d87",
+      "name": "user1, user2",
+      "members": [
+        {
+          "id": "572e68ad1d41c8588f50ddb3",
+          "avatar_url": "/mediafiles/default-avatar.png",
+          "username": "user1",
+          "name": "user1"
+        },
+        {
+          "id": "572e68ad1d41c8588f50ddb4",
+          "avatar_url": "/mediafiles/default-avatar.png",
+          "username": "user2",
+          "name": "user2"
+        }
+      ]
+    }
+  ],
+  "message": "Success!",
+  "status": 200
+}
 ```
 
 
