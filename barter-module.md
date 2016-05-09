@@ -22,7 +22,7 @@ import org.json.JSONObject;
 @SuppressWarnings("Duplicates")
 public class App2 {
     public static void main(String[] args) throws Exception{
-        String authToken = "WyI1NzJlNjhhZDFkNDFjODU4OGY1MGRkYjQiLCJlMWE3ZGJhNzZjZGExNWNlMmY0ZmU3YmRmMzYwOTJkZSJd.ChFmVw.4h15p7BS2UGnk2FxDCFP7J3oDv4";
+        String authToken = "ChFmVw.4h15p7BS2UGnk2FxDCFP7J3oDv4";
         IO.Options opts = new IO.Options();
         opts.forceNew = false;
         opts.reconnection = false;
@@ -115,7 +115,7 @@ public class App2 {
 }
 ```
 
-* Response Syntax for emitted event: new partner request
+* Response Syntax for emitted event: `new partner request`
 
 ```json
 {
@@ -157,7 +157,7 @@ public class App2 {
 }
 ```
 
-* Response Syntax for emitted event: partner add
+* Response Syntax for emitted event: `partner add`
 
 ```json
 {
@@ -199,7 +199,7 @@ public class App2 {
 }
 ```
 
-* Response Syntax for emitted event: partner reject
+* Response Syntax for emitted event: `partner reject`
 
 ```json
 {
@@ -327,4 +327,85 @@ public class App2 {
 ```
 
 
+###  `send message`
 
+* Request Syntax
+
+```javascript
+# text message
+{
+  "payload": "haha, I am soooo happy!!!",
+  "type": "text",
+  "to_chat": "572fdded1d41c8b50ea48877"
+}
+# voice message
+{
+  "payload": [1, 22, 33], # binary byte array
+  "type": "voice",
+  "to_chat": "573040e51d41c8e500993d87"
+}
+# image message
+{
+  "payload": [1, 22, 33], # binary byte array
+  "type": "image",
+  "to_chat": "573040e51d41c8e500993d87"
+}
+```
+
+* Response Syntax for callback event: `ret:send message`
+
+```json
+{
+  "message": "Message has been sent",
+  "status": 200
+}
+
+{
+  "message": "The chat:572fdded1d41c8b50ea48877 does not exist",
+  "status": 404
+}
+
+{
+  "message": "Message is not complete",
+  "status": 400
+}
+
+{
+  "message": "Unknown message type",
+  "status": 400
+}
+
+{
+  "message": "You do not belong to this chat:572fdded1d41c8b50ea48877",
+  "status": 403
+}
+```
+
+* Response Syntax for emitted event: `message send`
+
+```javascript
+# text message
+{
+  "timestamp": 1.462781265E9,
+  "from_id": "572e68ad1d41c8588f50ddb3",
+  "payload": "haha, I am soooo happy!!!",
+  "type": "text",
+  "to_chat": "573040e51d41c8e500993d87"
+}
+# voice message
+{
+  "timestamp": 1.462781625E9,
+  "from_id": "572e68ad1d41c8588f50ddb3",
+  "payload": "/mediafiles/user1/4087fca6b41f4b3a8da1d259fe23da51.amr", # audio file url
+  "type": "voice",
+  "to_chat": "573040e51d41c8e500993d87"
+}
+# image message
+{
+  "timestamp": 1.462781625E9,
+  "from_id": "572e68ad1d41c8588f50ddb3",
+  "payload": "/mediafiles/user1/4087fca6b41f4b3a8da1d259fe23da51.png", # image file url
+  "type": "image",
+  "to_chat": "573040e51d41c8e500993d87"
+}
+```
