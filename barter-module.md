@@ -1,0 +1,125 @@
+This page introduces `barter` module.
+
+## Websocket Webservice
+
+### Basic Logic
+
+All endpoints need user to be log-in in order to have access. Below is client-side sample code written with [socket.io-client-java](https://github.com/socketio/socket.io-client-java).
+
+```java
+package com.lingobarter;
+
+import io.socket.client.IO;
+import io.socket.client.Socket;
+import io.socket.emitter.Emitter;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+/**
+ * Created by lihe on 5/8/16.
+ */
+@SuppressWarnings("Duplicates")
+public class App2 {
+    public static void main(String[] args) throws Exception{
+        String authToken = "WyI1NzJlNjhhZDFkNDFjODU4OGY1MGRkYjQiLCJlMWE3ZGJhNzZjZGExNWNlMmY0ZmU3YmRmMzYwOTJkZSJd.ChFmVw.4h15p7BS2UGnk2FxDCFP7J3oDv4";
+        IO.Options opts = new IO.Options();
+        opts.forceNew = false;
+        opts.reconnection = false;
+        opts.query = "auth_token=" + authToken;
+        final Socket socket = IO.socket("http://localhost:8080", opts);
+        socket.on(Socket.EVENT_CONNECT, new Emitter.Listener() {
+            public void call(Object... args) {
+                System.out.println("connected!");
+                JSONObject object = new JSONObject();
+                try {
+                    object.put("from_id", "572e68ad1d41c8588f50ddb3");
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+                socket.emit("add partner", object);
+                // socket.emit("browse partners");
+                // socket.emit("browse chats");
+            }
+        }).on("ret:add partner", new Emitter.Listener() {
+            public void call(Object... args) {
+                JSONObject obj = (JSONObject)args[0];
+                System.out.println(obj);
+            }
+        }).on("ret:browse partners", new Emitter.Listener() {
+            public void call(Object... args) {
+                JSONArray obj = (JSONArray)args[0];
+                System.out.println(obj);
+            }
+        }).on("ret:browse chats", new Emitter.Listener() {
+            public void call(Object... args) {
+                JSONArray obj = (JSONArray)args[0];
+                System.out.println(obj);
+            }
+        }).on(Socket.EVENT_DISCONNECT, new Emitter.Listener() {
+            public void call(Object... args) {
+                System.out.println("You disconnect me");
+            }
+        });
+        socket.connect();
+    }
+}
+```
+
+`auth_token` can only be obtained after user successfully login. Please save `auth_token` as global constant variable, so all other Classes can have access to it.
+
+
+> Below are the full list of our events on server-side. The title of each section is the name of the event. After client-side triggers the server-side event, server-side event will try to send back the response by triggering client-side event with the naming convention: `ret:SERVER_SIDE_EVENT_NAME`. So, for each server-side event, you should define a correspondent client-side event with the specified event name. If a server-side event need another client-side event to be defined, you will see it in the following document.
+
+###  `request new partner`
+
+* Request Syntax
+
+```json
+{
+  "to_id": "572e68ad1d41c8588f50ddb4"
+}
+```
+
+* Response Syntax for callback event: `ret:request new partner`
+
+```json
+{
+  "message": "request successfully",
+  "status": 200
+}
+
+{
+  "message": "You cannot add yourself",
+  "status": 403
+}
+
+{
+  "message": "please tell me whom you want to request",
+  "status": 400
+}
+
+{
+  "message": "user with id:572e68ad1d41c8588f50ddb4 does not exist!",
+  "status": 404
+}
+
+{
+  "message": "This user is already your partner",
+  "status": 409
+}
+
+{
+  "message": "Same pending request exist! Please wait for other user",
+  "status": 302
+}
+```
+
+* Response Syntax for emitted event: new partner request
+
+```json
+{
+  "from_id": "572e68ad1d41c8588f50ddb3"
+}
+```
+
