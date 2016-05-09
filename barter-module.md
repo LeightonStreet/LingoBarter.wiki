@@ -293,66 +293,62 @@ public class App2 {
 
 ```json
 {
-  "response": {
-    "timestamp": 1.462829315E9,
-    "status": "added",
-    "to_user": {
-      "birthday": 1.3409424E9,
-      "avatar_url": "/mediafiles/default-avatar.png",
-      "location": {
-        "type": "Point",
-        "coordinates": [
-          111.6,
-          30.5
-        ]
-      },
-      "current_login_at": 1.462766871E9,
-      "id": "572e68ad1d41c8588f50ddb4",
-      "username": "user2",
-      "nationality": "UK",
-      "bio": "I do teach and learn!!! Haha",
-      "name": "user2",
-      "teach_langs": [
-        {
-          "language_id": "Chinese Simplified",
-          "level": 0
-        },
-        {
-          "language_id": "English",
-          "level": 0
-        }
-      ],
-      "gender": "female",
-      "learn_langs": [
-        {
-          "language_id": "Cantonese",
-          "level": 5
-        }
-      ],
-      "tagline": "You know what!!!????!!!!"
-    },
-    "chat": {
-      "id": "573101ec1d41c806a8e59d1a",
-      "name": "user1, user2",
-      "last_updated": 1.462829548E9,
-      "members": [
-        {
-          "id": "572e68ad1d41c8588f50ddb3",
-          "avatar_url": "/mediafiles/default-avatar.png",
-          "username": "user1",
-          "name": "user1"
-        },
-        {
-          "id": "572e68ad1d41c8588f50ddb4",
-          "avatar_url": "/mediafiles/default-avatar.png",
-          "username": "user2",
-          "name": "user2"
-        }
+  "timestamp": 1.462829315E9,
+  "status": "added",
+  "to_user": {
+    "birthday": 1.3409424E9,
+    "avatar_url": "/mediafiles/default-avatar.png",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        111.6,
+        30.5
       ]
-    }
+    },
+    "current_login_at": 1.462766871E9,
+    "id": "572e68ad1d41c8588f50ddb4",
+    "username": "user2",
+    "nationality": "UK",
+    "bio": "I do teach and learn!!! Haha",
+    "name": "user2",
+    "teach_langs": [
+      {
+        "language_id": "Chinese Simplified",
+        "level": 0
+      },
+      {
+        "language_id": "English",
+        "level": 0
+      }
+    ],
+    "gender": "female",
+    "learn_langs": [
+      {
+        "language_id": "Cantonese",
+        "level": 5
+      }
+    ],
+    "tagline": "You know what!!!????!!!!"
   },
-  "message": "Success!",
-  "status": 200
+  "chat": {
+    "id": "573101ec1d41c806a8e59d1a",
+    "name": "user1, user2",
+    "last_updated": 1.462829548E9,
+    "members": [
+      {
+        "id": "572e68ad1d41c8588f50ddb3",
+        "avatar_url": "/mediafiles/default-avatar.png",
+        "username": "user1",
+        "name": "user1"
+      },
+      {
+        "id": "572e68ad1d41c8588f50ddb4",
+        "avatar_url": "/mediafiles/default-avatar.png",
+        "username": "user2",
+        "name": "user2"
+      }
+    ]
+  }
 }
 ```
 
@@ -370,7 +366,46 @@ public class App2 {
 
 ```json
 {
-  "message": "reject successfully",
+  "response": {
+    "timestamp": 1.462829315E9,
+    "status": "rejected",
+    "from_user": {
+      "birthday": 1.3409424E9,
+      "avatar_url": "/mediafiles/default-avatar.png",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          121.6,
+          30.5
+        ]
+      },
+      "current_login_at": 1.462766613E9,
+      "id": "572e68ad1d41c8588f50ddb3",
+      "username": "user1",
+      "nationality": "USA",
+      "bio": "I do teach and learn",
+      "name": "user1",
+      "teach_langs": [
+        {
+          "language_id": "English",
+          "level": 0
+        }
+      ],
+      "gender": "male",
+      "learn_langs": [
+        {
+          "language_id": "Chinese Simplified",
+          "level": 2
+        },
+        {
+          "language_id": "Cantonese",
+          "level": 3
+        }
+      ],
+      "tagline": "You know what????!!!!"
+    }
+  },
+  "message": "Success!",
   "status": 200
 }
 
@@ -394,7 +429,43 @@ public class App2 {
 
 ```json
 {
-  "to_id": "572e68ad1d41c8588f50ddb4"
+  "timestamp": 1.462829315E9,
+  "status": "rejected",
+  "to_user": {
+    "birthday": 1.3409424E9,
+    "avatar_url": "/mediafiles/default-avatar.png",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        111.6,
+        30.5
+      ]
+    },
+    "current_login_at": 1.462766871E9,
+    "id": "572e68ad1d41c8588f50ddb4",
+    "username": "user2",
+    "nationality": "UK",
+    "bio": "I do teach and learn!!! Haha",
+    "name": "user2",
+    "teach_langs": [
+      {
+        "language_id": "Chinese Simplified",
+        "level": 0
+      },
+      {
+        "language_id": "English",
+        "level": 0
+      }
+    ],
+    "gender": "female",
+    "learn_langs": [
+      {
+        "language_id": "Cantonese",
+        "level": 5
+      }
+    ],
+    "tagline": "You know what!!!????!!!!"
+  }
 }
 ```
 
@@ -521,7 +592,8 @@ public class App2 {
           "username": "user2",
           "name": "user2"
         }
-      ]
+      ],
+      "last_updated": 1.46277295E9
     }
   ],
   "message": "Success!",
