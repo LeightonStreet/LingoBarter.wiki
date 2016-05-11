@@ -46,10 +46,8 @@ This page introduces `search` module.
 Response Syntax
 ```javascript
 {
-    "message": "Successfully search users.", 
-    "response": {
-        "response": []  // User list, same content with GET:/users/<username>
-    }, 
+    "message": "Success!", 
+    "response": []  // User list, same content with GET:/users/<username>, 
     "status": 200
 }
 ```
