@@ -130,7 +130,7 @@ The server-side program is written in Python(Flask, MongoDB). Websocket is curre
 
 ### web前端
 
-负责人：李赫，罗方冰
+负责人：李赫
 
 The Client-side program may use the following libraries:
 * CSS template framework
